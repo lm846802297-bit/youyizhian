@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+<defs>
+<style>
+.bg{fill:#0B0E14}.panel{fill:#111923;stroke:#F5E6C8;stroke-width:3}.muted{fill:#A8C0D0;font:24px 'Noto Sans SC',sans-serif}.title{fill:#F3E2BC;font:bold 30px 'Noto Sans SC',sans-serif}.label{fill:#F8FAFC;font:26px 'Noto Sans SC',sans-serif}.small{fill:#A8C0D0;font:20px 'Noto Sans SC',sans-serif}.red{fill:#8B2635}.gold{fill:#C4A878}.line{stroke:#F5E6C8;stroke-width:4;fill:none}.arrow{stroke:#C4A878;stroke-width:5;fill:none;marker-end:url(#arrow)}
+</style><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0,0 L12,4 L0,8 z" fill="#C4A878"/></marker>
+</defs>
+<rect class="bg" width="900" height="700"/><text class="title" x="450" y="70" text-anchor="middle">锦书 · 翻页</text><path d="M220 180 Q450 130 680 180 L650 560 Q450 510 250 560 Z" fill="#7B5030" stroke="#C4A878" stroke-width="5"/><path d="M450 160 L450 530" stroke="#F5E6C8" stroke-width="4"/><text class="label" x="450" y="350" text-anchor="middle">2点</text><text class="small" x="450" y="410" text-anchor="middle">秘密</text></svg>

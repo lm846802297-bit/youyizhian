@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 图例样式定义 -->
+    <style>
+      .room-label { font-family: 'Noto Sans SC', sans-serif; font-size: 24px; fill: #F8FAFC; }
+      .legend-text { font-family: 'Noto Sans SC', sans-serif; font-size: 24px; fill: #F8FAFC; }
+      .legend-title { font-family: 'Noto Sans SC', sans-serif; font-size: 28px; fill: #F8FAFC; font-weight: bold; }
+      .wall { fill: none; stroke: #F5E6C8; stroke-width: 3; }
+      .room-fill { fill: #1E293B; opacity: 0.6; }
+      .corridor { fill: #0F172A; opacity: 0.8; }
+    </style>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="1920" height="1080" fill="#0B0E14"/>
+  
+  <!-- 标题 -->
+  <text x="960" y="50" text-anchor="middle" class="legend-title">主宅邸 1F 平面图</text>
+  
+  <!-- 主体平面图区域 -->
+  <g transform="translate(200, 120)">
+    
+    <!-- 大厅/门厅 (中央，最大) -->
+    <rect class="room-fill" x="400" y="200" width="500" height="400"/>
+    <rect class="wall" x="400" y="200" width="500" height="400"/>
+    <text class="room-label" x="650" y="390" text-anchor="middle">大厅/门厅</text>
+    <text class="room-label" x="650" y="420" text-anchor="middle" font-size="18" fill="#A8C0D0">（楼梯两侧甲胄）</text>
+    
+    <!-- 楼梯平台 (大厅上方) -->
+    <rect class="room-fill" x="500" y="50" width="300" height="140"/>
+    <rect class="wall" x="500" y="50" width="300" height="140"/>
+    <text class="room-label" x="650" y="110" text-anchor="middle">楼梯平台</text>
+    <text class="room-label" x="650" y="135" text-anchor="middle" font-size="18" fill="#A8C0D0">（肖像画·暗门）</text>
+    
+    <!-- 餐室 (大厅右侧) -->
+    <rect class="room-fill" x="920" y="250" width="350" height="300"/>
+    <rect class="wall" x="920" y="250" width="350" height="300"/>
+    <text class="room-label" x="1095" y="390" text-anchor="middle">餐室</text>
+    <text class="room-label" x="1095" y="420" text-anchor="middle" font-size="18" fill="#A8C0D0">（家族聚餐）</text>
+    
+    <!-- S1 可通行门 (大厅→餐室) -->
+    <rect x="910" y="385" width="15" height="60" fill="#F5E6C8" opacity="0.7"/>
+    
+    <!-- 地狱之门 (大厅左侧) -->
+    <rect class="room-fill" x="100" y="250" width="280" height="300"/>
+    <rect class="wall" x="100" y="250" width="280" height="300"/>
+    <text class="room-label" x="240" y="385" text-anchor="middle">地狱之门</text>
+    <text class="room-label" x="240" y="415" text-anchor="middle" font-size="18" fill="#A8C0D0">（独立屋子·大理石门）</text>
+    <text class="room-label" x="240" y="440" text-anchor="middle" font-size="16" fill="#6E7A4A">门厅左折通道尽头</text>
+    
+    <!-- S2 上锁门外开 (地狱之门门) -->
+    <rect x="385" y="385" width="20" height="60" fill="#C4A878"/>
+    <circle cx="395" cy="405" r="4" fill="#0B0E14"/>
+    
+    <!-- 走廊(1F) 左下 -->
+    <rect class="corridor" x="100" y="570" width="180" height="100"/>
+    <rect class="wall" x="100" y="570" width="180" height="100"/>
+    <text class="room-label" x="190" y="625" text-anchor="middle" font-size="20">走廊</text>
+    
+    <!-- 走廊(1F) 右下 -->
+    <rect class="corridor" x="1020" y="570" width="180" height="100"/>
+    <rect class="wall" x="1020" y="570" width="180" height="100"/>
+    <text class="room-label" x="1110" y="625" text-anchor="middle" font-size="20">走廊</text>
+    
+    <!-- 暗门入口标记 (楼梯平台后) -->
+    <path d="M 650 50 Q 650 20 680 20" stroke="#3A3A3A" stroke-width="2" stroke-dasharray="5,5" fill="none" marker-end="url(#arrowhead)"/>
+    <text class="room-label" x="720" y="30" font-size="18" fill="#3A3A3A">暗门入口</text>
+    <text class="room-label" x="720" y="50" font-size="14" fill="#6E7A4A">(通地下通道·S6)</text>
+    
+  </g>
+  
+  <!-- 图例区域 (右下角) -->
+  <g transform="translate(1550, 650)">
+    <rect x="0" y="0" width="330" height="380" fill="#1E293B" stroke="#F5E6C8" stroke-width="2" opacity="0.9"/>
+    <text x="165" y="30" text-anchor="middle" class="legend-title">图例</text>
+    
+    <!-- S1 可通行门 -->
+    <rect x="20" y="50" width="30" height="30" fill="none" stroke="#F5E6C8" stroke-width="2"/>
+    <text x="60" y="70" class="legend-text">S1 可通行门</text>
+    
+    <!-- S2 上锁门外开 -->
+    <rect x="20" y="100" width="30" height="30" fill="#C4A878"/>
+    <circle cx="35" cy="115" r="3" fill="#0B0E14"/>
+    <text x="60" y="120" class="legend-text">S2 上锁门外开</text>
+    
+    <!-- S3 内反锁门 -->
+    <rect x="20" y="150" width="30" height="30" fill="#8B2635"/>
+    <line x1="25" y1="165" x2="45" y2="165" stroke="#F8FAFC" stroke-width="2"/>
+    <line x1="35" y1="155" x2="35" y2="175" stroke="#F8FAFC" stroke-width="2"/>
+    <text x="60" y="170" class="legend-text">S3 内反锁门</text>
+    
+    <!-- S6 隐蔽通道 -->
+    <path d="M 20 210 L 50 210" stroke="#3A3A3A" stroke-width="3" stroke-dasharray="5,3" fill="none"/>
+    <path d="M 45 205 L 50 210 L 45 215" stroke="#3A3A3A" stroke-width="2" fill="none"/>
+    <text x="60" y="215" class="legend-text">S6 隐蔽通道</text>
+    
+    <!-- 说明文字 -->
+    <text x="20" y="270" class="legend-text" font-size="18" fill="#A8C0D0">房间数：6间</text>
+    <text x="20" y="300" class="legend-text" font-size="18" fill="#A8C0D0">走廊：2段</text>
+    <text x="20" y="330" class="legend-text" font-size="16" fill="#6E7A4A">图例显示≤4类状态</text>
+    <text x="20" y="355" class="legend-text" font-size="14" fill="#3A3A3A">⛔ 不显示推理结论</text>
+  </g>
+  
+  <!-- 箭头标记定义 -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#3A3A3A"/>
+    </marker>
+  </defs>
+  
+  <!-- 底部水印 -->
+  <text x="960" y="1050" text-anchor="middle" font-size="16" fill="#3A3A3A">P0-3 程序化生成 · 2026-10-01 · 严格对齐角色设定集与原作脚本</text>
+</svg>

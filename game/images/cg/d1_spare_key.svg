@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+<defs>
+<style>
+.bg{fill:#0B0E14}.panel{fill:#111923;stroke:#F5E6C8;stroke-width:3}.muted{fill:#A8C0D0;font:24px 'Noto Sans SC',sans-serif}.title{fill:#F3E2BC;font:bold 30px 'Noto Sans SC',sans-serif}.label{fill:#F8FAFC;font:26px 'Noto Sans SC',sans-serif}.small{fill:#A8C0D0;font:20px 'Noto Sans SC',sans-serif}.red{fill:#8B2635}.gold{fill:#C4A878}.line{stroke:#F5E6C8;stroke-width:4;fill:none}.arrow{stroke:#C4A878;stroke-width:5;fill:none;marker-end:url(#arrow)}
+</style><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0,0 L12,4 L0,8 z" fill="#C4A878"/></marker>
+</defs>
+<rect class="bg" width="900" height="700"/><text class="title" x="450" y="70" text-anchor="middle">备用钥匙 · 从灰下取出</text><rect x="230" y="220" width="440" height="300" rx="12" fill="#2A211A" stroke="#C4A878" stroke-width="5"/><circle cx="450" cy="370" r="90" fill="#C4A878"/><circle cx="450" cy="370" r="55" fill="#0B0E14"/><path d="M450 280 L450 220" stroke="#F5E6C8" stroke-width="8"/><text class="label" x="450" y="590" text-anchor="middle">备用钥匙 · 灰下</text></svg>
