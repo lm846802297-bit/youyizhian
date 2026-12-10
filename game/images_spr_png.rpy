@@ -1,0 +1,856 @@
+# -*- coding: utf-8 -*-
+## 透明底立绘（PNG-24 真 alpha）声明 —— 由 tools/spr_png_import.py 生成，勿手改
+## 共 265 张。与 images_spr.rpy 同为 init offset 0，本文件按加载序（字母序靠后）
+## 后声明同名 image，覆盖 JPEG 伪立绘的 01-05；06-20 仍走旧 JPEG 兜底。
+## 🔴 人物包围盒三表 ＋ crop 版 `spr_fit_alpha` **已拆到 `images_spr_bbox.rpy`**
+##   （判据 35sg：本文件被 import 整文件重写，三表放这里会被清空且不报错）
+init offset = 0
+
+## ---- spr_fit_alpha：透明底立绘等比适配（查表法，不依赖 fit=contain）----
+## RenPy 8.5.3 Transform 无 fit 参数；每张图原始尺寸记入 _SPR_SIZE，
+## 适配时按 原宽=(h/原高)*原宽 等比计算，透明底无矩形边、居中即可。
+## 用法（2026-09-14 真机验证）：
+##   show expression spr_fit_alpha("spr_kozuki_01") as spr_p at center
+##   show expression spr_fit_alpha("spr_kozuki_01_mk") as spr_p at center  # 表情差分
+##   show expression spr_fit_alpha("spr_hiasa_cl_dungeon") as spr_p at center  # 服装差分
+##   hide spr_p
+##   # 或等价：$ renpy.show("spr_p", what=spr_fit_alpha("spr_kozuki_01"))
+## ⚠️ 不可写 `show spr_fit_alpha("spr_kozuki_01")`（缺 expression 关键字）——
+##    RenPy 会按 image 名解析而失败，画面落到同一张，换表情/服装不生效。
+init python:
+    _SPR_SIZE = {}
+    _SPR_SIZE["spr_arima_01"] = (647, 1400)
+    _SPR_SIZE["spr_arima_01_an"] = (1024, 1400)
+    _SPR_SIZE["spr_arima_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_arima_01_de"] = (1024, 1400)
+    _SPR_SIZE["spr_arima_01_ls"] = (1024, 1400)
+    _SPR_SIZE["spr_arima_01_mk"] = (1024, 1400)
+    _SPR_SIZE["spr_arima_01_ne"] = (1024, 1400)
+    _SPR_SIZE["spr_arima_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_arima_01_ti"] = (1024, 1400)
+    _SPR_SIZE["spr_arima_02"] = (1174, 1400)
+    _SPR_SIZE["spr_arima_03"] = (546, 1400)
+    _SPR_SIZE["spr_arima_04"] = (787, 1400)
+    _SPR_SIZE["spr_arima_05"] = (1076, 1400)
+    _SPR_SIZE["spr_arima_cl_formal"] = (1024, 1408)
+    _SPR_SIZE["spr_hiasa_01"] = (1053, 1400)
+    _SPR_SIZE["spr_hiasa_01_an"] = (1024, 1400)
+    _SPR_SIZE["spr_hiasa_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_hiasa_01_fe"] = (1024, 1400)
+    _SPR_SIZE["spr_hiasa_01_ne"] = (1053, 1400)
+    _SPR_SIZE["spr_hiasa_01_ns"] = (1024, 1400)
+    _SPR_SIZE["spr_hiasa_01_sa"] = (1024, 1400)
+    _SPR_SIZE["spr_hiasa_01_sm"] = (1024, 1400)
+    _SPR_SIZE["spr_hiasa_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_hiasa_02"] = (918, 1400)
+    _SPR_SIZE["spr_hiasa_03"] = (1067, 1400)
+    _SPR_SIZE["spr_hiasa_04"] = (917, 1400)
+    _SPR_SIZE["spr_hiasa_05"] = (953, 1400)
+    _SPR_SIZE["spr_hiasa_cl_dungeon"] = (1056, 1408)
+    _SPR_SIZE["spr_hiasa_cl_princess"] = (1056, 1408)
+    _SPR_SIZE["spr_horii_01"] = (1065, 1400)
+    _SPR_SIZE["spr_horii_01_an"] = (1065, 1400)
+    _SPR_SIZE["spr_horii_01_co"] = (1065, 1400)
+    _SPR_SIZE["spr_horii_01_de"] = (1065, 1400)
+    _SPR_SIZE["spr_horii_01_fr"] = (1065, 1400)
+    _SPR_SIZE["spr_horii_01_ne"] = (1065, 1400)
+    _SPR_SIZE["spr_horii_01_se"] = (1065, 1400)
+    _SPR_SIZE["spr_horii_01_sm"] = (1065, 1400)
+    _SPR_SIZE["spr_horii_01_su"] = (1065, 1400)
+    _SPR_SIZE["spr_horii_02"] = (980, 1400)
+    _SPR_SIZE["spr_horii_03"] = (939, 1400)
+    _SPR_SIZE["spr_horii_04"] = (985, 1400)
+    _SPR_SIZE["spr_horii_05"] = (830, 1400)
+    _SPR_SIZE["spr_horii_cl_raincoat"] = (1024, 1408)
+    _SPR_SIZE["spr_ito_01"] = (1328, 1400)
+    _SPR_SIZE["spr_ito_01_an"] = (1024, 1400)
+    _SPR_SIZE["spr_ito_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_ito_01_co"] = (1024, 1400)
+    _SPR_SIZE["spr_ito_01_er"] = (1024, 1400)
+    _SPR_SIZE["spr_ito_01_fe"] = (1024, 1400)
+    _SPR_SIZE["spr_ito_01_ne"] = (1328, 1400)
+    _SPR_SIZE["spr_ito_01_sa"] = (1024, 1400)
+    _SPR_SIZE["spr_ito_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_ito_02"] = (1155, 1400)
+    _SPR_SIZE["spr_ito_03"] = (930, 1400)
+    _SPR_SIZE["spr_ito_04"] = (1249, 1400)
+    _SPR_SIZE["spr_ito_05"] = (892, 1400)
+    _SPR_SIZE["spr_ito_cl_robe"] = (1328, 1400)
+    _SPR_SIZE["spr_kanae_01"] = (902, 1400)
+    _SPR_SIZE["spr_kanae_01_an"] = (1024, 1400)
+    _SPR_SIZE["spr_kanae_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_kanae_01_co"] = (1024, 1400)
+    _SPR_SIZE["spr_kanae_01_ne"] = (832, 1400)
+    _SPR_SIZE["spr_kanae_01_ns"] = (1024, 1400)
+    _SPR_SIZE["spr_kanae_01_sh"] = (1024, 1400)
+    _SPR_SIZE["spr_kanae_01_sm"] = (1024, 1400)
+    _SPR_SIZE["spr_kanae_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_kanae_02"] = (832, 1400)
+    _SPR_SIZE["spr_kanae_03"] = (969, 1400)
+    _SPR_SIZE["spr_kanae_04"] = (884, 1400)
+    _SPR_SIZE["spr_kanae_05"] = (1135, 1400)
+    _SPR_SIZE["spr_kawaramachi_01"] = (1205, 1400)
+    _SPR_SIZE["spr_kawaramachi_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_kawaramachi_01_co"] = (1024, 1400)
+    _SPR_SIZE["spr_kawaramachi_01_de"] = (1024, 1400)
+    _SPR_SIZE["spr_kawaramachi_01_mk"] = (1024, 1400)
+    _SPR_SIZE["spr_kawaramachi_01_ne"] = (1205, 1400)
+    _SPR_SIZE["spr_kawaramachi_01_se"] = (1024, 1400)
+    _SPR_SIZE["spr_kawaramachi_01_sm"] = (1024, 1400)
+    _SPR_SIZE["spr_kawaramachi_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_kawaramachi_02"] = (947, 1400)
+    _SPR_SIZE["spr_kawaramachi_03"] = (905, 1400)
+    _SPR_SIZE["spr_kawaramachi_04"] = (872, 1400)
+    _SPR_SIZE["spr_kawaramachi_05"] = (1202, 1400)
+    _SPR_SIZE["spr_kisarazu_01"] = (1024, 1400)
+    _SPR_SIZE["spr_kisarazu_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_kisarazu_01_co"] = (1024, 1400)
+    _SPR_SIZE["spr_kisarazu_01_de"] = (1024, 1400)
+    _SPR_SIZE["spr_kisarazu_01_mk"] = (1024, 1400)
+    _SPR_SIZE["spr_kisarazu_01_ne"] = (1024, 1400)
+    _SPR_SIZE["spr_kisarazu_01_sm"] = (1024, 1400)
+    _SPR_SIZE["spr_kisarazu_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_kisarazu_01_ti"] = (1024, 1400)
+    _SPR_SIZE["spr_kisarazu_02"] = (934, 1400)
+    _SPR_SIZE["spr_kisarazu_03"] = (636, 1400)
+    _SPR_SIZE["spr_kisarazu_04"] = (579, 1400)
+    _SPR_SIZE["spr_kisarazu_05"] = (1211, 1400)
+    _SPR_SIZE["spr_kisarazu_cl_coat"] = (1024, 1408)
+    _SPR_SIZE["spr_kozuki_01"] = (1009, 1400)
+    _SPR_SIZE["spr_kozuki_01_an"] = (1024, 1400)
+    _SPR_SIZE["spr_kozuki_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_kozuki_01_co"] = (1024, 1400)
+    _SPR_SIZE["spr_kozuki_01_mk"] = (1024, 1400)
+    _SPR_SIZE["spr_kozuki_01_ne"] = (1009, 1400)
+    _SPR_SIZE["spr_kozuki_01_sm"] = (1024, 1400)
+    _SPR_SIZE["spr_kozuki_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_kozuki_01_ti"] = (1024, 1400)
+    _SPR_SIZE["spr_kozuki_02"] = (1008, 1400)
+    _SPR_SIZE["spr_kozuki_03"] = (1292, 1400)
+    _SPR_SIZE["spr_kozuki_04"] = (982, 1400)
+    _SPR_SIZE["spr_kozuki_05"] = (1258, 1400)
+    _SPR_SIZE["spr_kozuki_cl_cloak"] = (1024, 1408)
+    _SPR_SIZE["spr_makkato_01"] = (953, 1400)
+    _SPR_SIZE["spr_makkato_01_an"] = (1024, 1400)
+    _SPR_SIZE["spr_makkato_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_makkato_01_co"] = (1024, 1400)
+    _SPR_SIZE["spr_makkato_01_de"] = (1024, 1400)
+    _SPR_SIZE["spr_makkato_01_mk"] = (1024, 1400)
+    _SPR_SIZE["spr_makkato_01_ne"] = (953, 1400)
+    _SPR_SIZE["spr_makkato_01_sm"] = (1024, 1400)
+    _SPR_SIZE["spr_makkato_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_makkato_01_ti"] = (1024, 1392)  # 2026-10-25 归正：实测 1024x1392（判据 35tx·补2）
+    _SPR_SIZE["spr_makkato_01_fe"] = (1024, 1392)  # 2026-10-25 归正：实测 1024x1392（判据 35tx·补2）
+    _SPR_SIZE["spr_makkato_02"] = (945, 1400)
+    _SPR_SIZE["spr_makkato_03"] = (1067, 1400)
+    _SPR_SIZE["spr_makkato_04"] = (893, 1400)
+    _SPR_SIZE["spr_makkato_05"] = (955, 1400)
+    _SPR_SIZE["spr_makkato_cl_capeless"] = (1024, 1408)
+    _SPR_SIZE["spr_marie_01"] = (874, 1400)
+    _SPR_SIZE["spr_marie_01_an"] = (1024, 1400)
+    _SPR_SIZE["spr_marie_01_co"] = (1024, 1400)
+    _SPR_SIZE["spr_marie_01_ne"] = (839, 1400)
+    _SPR_SIZE["spr_marie_01_pr"] = (1024, 1400)
+    _SPR_SIZE["spr_marie_01_sh"] = (1024, 1400)
+    _SPR_SIZE["spr_marie_01_sm"] = (1024, 1400)
+    _SPR_SIZE["spr_marie_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_marie_01_ti"] = (1024, 1400)
+    _SPR_SIZE["spr_marie_02"] = (839, 1400)
+    _SPR_SIZE["spr_marie_03"] = (865, 1400)
+    _SPR_SIZE["spr_marie_04"] = (888, 1400)
+    _SPR_SIZE["spr_marie_05"] = (1134, 1400)
+    _SPR_SIZE["spr_mitsue_01"] = (655, 1400)
+    _SPR_SIZE["spr_mitsue_01_cg"] = (655, 1400)
+    _SPR_SIZE["spr_mitsue_01_cl"] = (655, 1400)
+    _SPR_SIZE["spr_mitsue_01_fe"] = (655, 1400)
+    _SPR_SIZE["spr_mitsue_01_ne"] = (655, 1400)
+    _SPR_SIZE["spr_mitsue_01_sa"] = (655, 1400)
+    _SPR_SIZE["spr_mitsue_01_sh"] = (655, 1400)
+    _SPR_SIZE["spr_mitsue_01_sm"] = (655, 1400)
+    _SPR_SIZE["spr_mitsue_01_su"] = (655, 1400)
+    _SPR_SIZE["spr_mitsue_02"] = (952, 1400)
+    _SPR_SIZE["spr_mitsue_03"] = (993, 1400)
+    _SPR_SIZE["spr_mitsue_04"] = (707, 1400)
+    _SPR_SIZE["spr_mitsue_05"] = (1035, 1400)
+    _SPR_SIZE["spr_nakamori_01"] = (1050, 1400)
+    _SPR_SIZE["spr_shiizuki_01"] = (1057, 1400)
+    _SPR_SIZE["spr_shiizuki_01_an"] = (1024, 1400)
+    _SPR_SIZE["spr_shiizuki_01_bw"] = (1024, 1400)
+    _SPR_SIZE["spr_shiizuki_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_shiizuki_01_de"] = (1024, 1400)
+    _SPR_SIZE["spr_shiizuki_01_ne"] = (1068, 1400)
+    _SPR_SIZE["spr_shiizuki_01_sa"] = (1024, 1400)
+    _SPR_SIZE["spr_shiizuki_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_shiizuki_01_ti"] = (1024, 1400)
+    _SPR_SIZE["spr_shiizuki_02"] = (1055, 1400)
+    _SPR_SIZE["spr_shiizuki_03"] = (1068, 1400)
+    _SPR_SIZE["spr_shiizuki_04"] = (1103, 1400)
+    _SPR_SIZE["spr_shiizuki_05"] = (847, 1400)
+    _SPR_SIZE["spr_shizuma_01"] = (1062, 1400)
+    _SPR_SIZE["spr_shizuma_01_an"] = (724, 1400)
+    _SPR_SIZE["spr_shizuma_01_mk"] = (724, 1400)
+    _SPR_SIZE["spr_shizuma_01_ne"] = (724, 1400)
+    _SPR_SIZE["spr_shizuma_01_ns"] = (724, 1400)
+    _SPR_SIZE["spr_shizuma_01_sh"] = (724, 1400)
+    _SPR_SIZE["spr_shizuma_01_sm"] = (724, 1400)
+    _SPR_SIZE["spr_shizuma_01_su"] = (724, 1400)
+    _SPR_SIZE["spr_shizuma_01_ti"] = (724, 1400)
+    _SPR_SIZE["spr_shizuma_02"] = (724, 1400)
+    _SPR_SIZE["spr_shizuma_03"] = (822, 1400)
+    _SPR_SIZE["spr_shizuma_04"] = (694, 1400)
+    _SPR_SIZE["spr_shizuma_05"] = (885, 1400)
+    _SPR_SIZE["spr_shizuma_cl_bath"] = (768, 1408)
+    _SPR_SIZE["spr_shizuma_cl_travel"] = (1062, 1400)
+    _SPR_SIZE["spr_sugihiko_01"] = (1133, 1400)
+    _SPR_SIZE["spr_sugihiko_01_bw"] = (1024, 1400)
+    _SPR_SIZE["spr_sugihiko_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_sugihiko_01_fe"] = (1024, 1400)
+    _SPR_SIZE["spr_sugihiko_01_ne"] = (1133, 1400)
+    _SPR_SIZE["spr_sugihiko_01_ns"] = (1024, 1400)
+    _SPR_SIZE["spr_sugihiko_01_sa"] = (1024, 1400)
+    _SPR_SIZE["spr_sugihiko_01_sh"] = (1024, 1400)
+    _SPR_SIZE["spr_sugihiko_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_sugihiko_02"] = (1002, 1400)
+    _SPR_SIZE["spr_sugihiko_03"] = (1049, 1400)
+    _SPR_SIZE["spr_sugihiko_04"] = (1057, 1400)
+    _SPR_SIZE["spr_sugihiko_05"] = (1224, 1400)
+    _SPR_SIZE["spr_sugihiko_cl_lantern"] = (1024, 1408)
+    _SPR_SIZE["spr_tashima_01"] = (1087, 1400)
+    _SPR_SIZE["spr_tashima_01_an"] = (1776, 2352)
+    _SPR_SIZE["spr_tashima_01_de"] = (1776, 2352)
+    _SPR_SIZE["spr_tashima_01_ey"] = (1776, 2352)
+    _SPR_SIZE["spr_tashima_01_mk"] = (1776, 2352)
+    _SPR_SIZE["spr_tashima_01_ne"] = (1776, 2352)
+    _SPR_SIZE["spr_tashima_01_se"] = (1776, 2352)
+    _SPR_SIZE["spr_tashima_01_sm"] = (1776, 2352)
+    _SPR_SIZE["spr_tashima_01_ti"] = (1776, 2352)
+    _SPR_SIZE["spr_tashima_02"] = (882, 1400)
+    _SPR_SIZE["spr_tashima_03"] = (1092, 1400)
+    _SPR_SIZE["spr_tashima_04"] = (954, 1400)
+    _SPR_SIZE["spr_tashima_05"] = (1460, 1400)
+    _SPR_SIZE["spr_tashima_cl_military"] = (1092, 1400)
+    _SPR_SIZE["spr_tashima_cl_sickbed"] = (1024, 1408)
+    _SPR_SIZE["spr_tsujimura_01"] = (878, 1400)
+    _SPR_SIZE["spr_tsujimura_01_an"] = (1024, 1400)
+    _SPR_SIZE["spr_tsujimura_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_tsujimura_01_co"] = (1024, 1400)
+    _SPR_SIZE["spr_tsujimura_01_fe"] = (1024, 1400)
+    _SPR_SIZE["spr_tsujimura_01_ne"] = (878, 1400)
+    _SPR_SIZE["spr_tsujimura_01_se"] = (1024, 1400)
+    _SPR_SIZE["spr_tsujimura_01_sm"] = (1024, 1400)
+    _SPR_SIZE["spr_tsujimura_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_tsujimura_02"] = (976, 1400)
+    _SPR_SIZE["spr_tsujimura_03"] = (988, 1400)
+    _SPR_SIZE["spr_tsujimura_04"] = (1181, 1400)
+    _SPR_SIZE["spr_tsujimura_05"] = (1139, 1400)
+    _SPR_SIZE["spr_tsujimura_cl_trench"] = (1024, 1408)
+    _SPR_SIZE["spr_unebi_01"] = (993, 1400)
+    _SPR_SIZE["spr_unebi_01_co"] = (1024, 1400)
+    _SPR_SIZE["spr_unebi_01_de"] = (1024, 1400)
+    _SPR_SIZE["spr_unebi_01_ne"] = (993, 1400)
+    _SPR_SIZE["spr_unebi_01_se"] = (1024, 1400)
+    _SPR_SIZE["spr_unebi_01_sm"] = (1024, 1400)
+    _SPR_SIZE["spr_unebi_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_unebi_01_th"] = (1024, 1400)
+    _SPR_SIZE["spr_unebi_01_ti"] = (1024, 1400)
+    _SPR_SIZE["spr_unebi_02"] = (1242, 1400)
+    _SPR_SIZE["spr_unebi_03"] = (926, 1400)
+    _SPR_SIZE["spr_unebi_04"] = (809, 1400)
+    _SPR_SIZE["spr_unebi_05"] = (857, 1400)
+    _SPR_SIZE["spr_unebi_cl_shirt"] = (993, 1400)
+    _SPR_SIZE["spr_yamabe_01"] = (600, 1400)
+    _SPR_SIZE["spr_yamabe_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_yamabe_01_co"] = (1024, 1400)
+    _SPR_SIZE["spr_yamabe_01_ne"] = (600, 1400)
+    _SPR_SIZE["spr_yamabe_01_ns"] = (1024, 1400)
+    _SPR_SIZE["spr_yamabe_01_sa"] = (1024, 1400)
+    _SPR_SIZE["spr_yamabe_01_sh"] = (1024, 1400)
+    _SPR_SIZE["spr_yamabe_01_sm"] = (1024, 1400)
+    _SPR_SIZE["spr_yamabe_01_su"] = (1024, 1400)
+    _SPR_SIZE["spr_yamabe_02"] = (1012, 1400)
+    _SPR_SIZE["spr_yamabe_03"] = (733, 1400)
+    _SPR_SIZE["spr_yamabe_04"] = (920, 1400)
+    _SPR_SIZE["spr_yamabe_05"] = (943, 1400)
+    _SPR_SIZE["spr_yamabe_cl_strawhat"] = (1024, 1408)
+    _SPR_SIZE["spr_yugao_01"] = (1073, 1400)
+    _SPR_SIZE["spr_yugao_01_an"] = (1024, 1400)
+    _SPR_SIZE["spr_yugao_01_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_yugao_01_fe"] = (1024, 1400)
+    _SPR_SIZE["spr_yugao_01_ne"] = (1024, 1400)
+    _SPR_SIZE["spr_yugao_01_sa"] = (1024, 1400)
+    _SPR_SIZE["spr_yugao_01_sh"] = (1024, 1400)
+    _SPR_SIZE["spr_yugao_01_sm"] = (1024, 1400)
+    _SPR_SIZE["spr_yugao_01_su"] = (1024, 1400)
+# [退役]     _SPR_SIZE["spr_yugao_21"] = (1024, 1400)
+# [退役]     _SPR_SIZE["spr_yugao_21_ne"] = (1024, 1400)
+# [退役]     _SPR_SIZE["spr_yugao_21_sm"] = (1024, 1400)
+# [退役]     _SPR_SIZE["spr_yugao_21_sa"] = (1024, 1400)
+# [退役]     _SPR_SIZE["spr_yugao_21_an"] = (1024, 1400)
+# [退役]     _SPR_SIZE["spr_yugao_21_su"] = (1024, 1400)
+# [退役]     _SPR_SIZE["spr_yugao_21_sh"] = (1024, 1400)
+# [退役]     _SPR_SIZE["spr_yugao_21_fe"] = (1024, 1400)
+# [退役]     _SPR_SIZE["spr_yugao_21_cl"] = (1024, 1400)
+    _SPR_SIZE["spr_yugao_02"] = (1131, 1400)
+    _SPR_SIZE["spr_yugao_03"] = (1024, 1400)
+    _SPR_SIZE["spr_yugao_04"] = (1081, 1400)
+    _SPR_SIZE["spr_yugao_05"] = (873, 1400)
+    _SPR_SIZE["spr_yugao_cl_bed"] = (1024, 1408)
+    # [2026-10-23 批 A] 宫古（伙房女佣）—— 无差分，仅基准站姿一张
+    _SPR_SIZE["spr_miyako_01"] = (587, 1400)
+
+
+    def spr_fit_alpha(img, h=1040):
+        """薄壳：转发到 `spr_fit_alpha_bbox`（crop 版，按人物 bbox ＋ 系列对齐）。
+
+        🔴 2026-10-25 判据 35sg：本文件是 `tools/spr_png_import.py` 的**整文件重写产物**
+        ⇒ 重跑导入会把这里换成**旧版**（整张画布缩放）⇒ 换表情人物跳大小。
+        故真正的实现放在独立文件 `images_spr_bbox.rpy`（`spr_fit_alpha_bbox`），
+        本函数只做转发 ⇒ 无论本文件被重跑覆盖多少次，**画面都不会降级**。
+        """
+        return spr_fit_alpha_bbox(img, h=h)
+
+## ---- 透明底立绘图像声明 ----
+# [主] spr_arima_01.png  马厩持鞭
+image spr_arima_01 = "images/spr/spr_arima_01.png"
+# [表] spr_arima_01_an.png  愤怒
+image spr_arima_01_an = "images/spr/expr/spr_arima_01_an.png"
+# [表] spr_arima_01_cl.png  冷静
+image spr_arima_01_cl = "images/spr/expr/spr_arima_01_cl.png"
+# [表] spr_arima_01_de.png  坚定
+image spr_arima_01_de = "images/spr/expr/spr_arima_01_de.png"
+# [表] spr_arima_01_ls.png  大笑
+image spr_arima_01_ls = "images/spr/expr/spr_arima_01_ls.png"
+# [表] spr_arima_01_mk.png  嘲讽
+image spr_arima_01_mk = "images/spr/expr/spr_arima_01_mk.png"
+# [表] spr_arima_01_ne.png  普通
+image spr_arima_01_ne = "images/spr/expr/spr_arima_01_ne.png"
+# [表] spr_arima_01_su.png  惊讶
+image spr_arima_01_su = "images/spr/expr/spr_arima_01_su.png"
+# [表] spr_arima_01_ti.png  疲惫
+image spr_arima_01_ti = "images/spr/expr/spr_arima_01_ti.png"
+# [主] spr_arima_02.png  查看赛马照片
+image spr_arima_02 = "images/spr/spr_arima_02.png"
+# [主] spr_arima_03.png  牧场围栏远望
+image spr_arima_03 = "images/spr/spr_arima_03.png"
+# [主] spr_arima_04.png  马厩抚摸马鼻
+image spr_arima_04 = "images/spr/spr_arima_04.png"
+# [主] spr_arima_05.png  房间听唱片
+image spr_arima_05 = "images/spr/spr_arima_05.png"
+# [服] spr_arima_cl_formal.png  正装
+image spr_arima_cl_formal = "images/spr/cl/spr_arima_cl_formal.png"
+# [主] spr_hiasa_01.png  走廊恭立
+image spr_hiasa_01 = "images/spr/spr_hiasa_01.png"
+# [表] spr_hiasa_01_an.png  愤怒
+image spr_hiasa_01_an = "images/spr/expr/spr_hiasa_01_an.png"
+# [表] spr_hiasa_01_cl.png  平静
+image spr_hiasa_01_cl = "images/spr/expr/spr_hiasa_01_cl.png"
+# [表] spr_hiasa_01_fe.png  恐惧
+image spr_hiasa_01_fe = "images/spr/expr/spr_hiasa_01_fe.png"
+# [表] spr_hiasa_01_ne.png  普通
+image spr_hiasa_01_ne = "images/spr/expr/spr_hiasa_01_ne.png"
+# [表] spr_hiasa_01_ns.png  紧张
+image spr_hiasa_01_ns = "images/spr/expr/spr_hiasa_01_ns.png"
+# [表] spr_hiasa_01_sa.png  悲伤
+image spr_hiasa_01_sa = "images/spr/expr/spr_hiasa_01_sa.png"
+# [表] spr_hiasa_01_sm.png  微笑
+image spr_hiasa_01_sm = "images/spr/expr/spr_hiasa_01_sm.png"
+# [表] spr_hiasa_01_su.png  惊讶
+image spr_hiasa_01_su = "images/spr/expr/spr_hiasa_01_su.png"
+# [主] spr_hiasa_02.png  走廊月光剪影
+image spr_hiasa_02 = "images/spr/spr_hiasa_02.png"
+# [主] spr_hiasa_03.png  掀额露真容
+image spr_hiasa_03 = "images/spr/spr_hiasa_03.png"
+# [主] spr_hiasa_04.png  走廊端茶盘
+image spr_hiasa_04 = "images/spr/spr_hiasa_04.png"
+# [主] spr_hiasa_05.png  厨房备餐侧影
+image spr_hiasa_05 = "images/spr/spr_hiasa_05.png"
+# [服] spr_hiasa_cl_dungeon.png  地牢素衣
+image spr_hiasa_cl_dungeon = "images/spr/cl/spr_hiasa_cl_dungeon.png"
+# [服] spr_hiasa_cl_princess.png  安娜斯塔西亚公主服
+image spr_hiasa_cl_princess = "images/spr/cl/spr_hiasa_cl_princess.png"
+# [主] spr_horii_01.png  走廊抱臂
+image spr_horii_01 = "images/spr/spr_horii_01.png"
+# [表] spr_horii_01_an.png  愤怒
+image spr_horii_01_an = "images/spr/expr/spr_horii_01_an.png"
+# [表] spr_horii_01_co.png  困惑
+image spr_horii_01_co = "images/spr/expr/spr_horii_01_co.png"
+# [表] spr_horii_01_de.png  坚定
+image spr_horii_01_de = "images/spr/expr/spr_horii_01_de.png"
+# [表] spr_horii_01_fr.png  懊恼
+image spr_horii_01_fr = "images/spr/expr/spr_horii_01_fr.png"
+# [表] spr_horii_01_ne.png  普通
+image spr_horii_01_ne = "images/spr/expr/spr_horii_01_ne.png"
+# [表] spr_horii_01_se.png  认真
+image spr_horii_01_se = "images/spr/expr/spr_horii_01_se.png"
+# [表] spr_horii_01_sm.png  微笑
+image spr_horii_01_sm = "images/spr/expr/spr_horii_01_sm.png"
+# [表] spr_horii_01_su.png  惊讶
+image spr_horii_01_su = "images/spr/expr/spr_horii_01_su.png"
+# [主] spr_horii_02.png  翻开笔记本汇报
+image spr_horii_02 = "images/spr/spr_horii_02.png"
+# [主] spr_horii_03.png  与木更津对峙
+image spr_horii_03 = "images/spr/spr_horii_03.png"
+# [主] spr_horii_04.png  现场拍照取证
+image spr_horii_04 = "images/spr/spr_horii_04.png"
+# [主] spr_horii_05.png  楼梯间询问
+image spr_horii_05 = "images/spr/spr_horii_05.png"
+# [服] spr_horii_cl_raincoat.png  雨衣
+image spr_horii_cl_raincoat = "images/spr/cl/spr_horii_cl_raincoat.png"
+# [主] spr_ito_01.png  古董房枯坐
+image spr_ito_01 = "images/spr/spr_ito_01.png"
+# [表] spr_ito_01_an.png  愤怒
+image spr_ito_01_an = "images/spr/expr/spr_ito_01_an.png"
+# [表] spr_ito_01_cl.png  冷静
+image spr_ito_01_cl = "images/spr/expr/spr_ito_01_cl.png"
+# [表] spr_ito_01_co.png  困惑
+image spr_ito_01_co = "images/spr/expr/spr_ito_01_co.png"
+# [表] spr_ito_01_er.png  诡异笑
+image spr_ito_01_er = "images/spr/expr/spr_ito_01_er.png"
+# [表] spr_ito_01_fe.png  恐惧
+image spr_ito_01_fe = "images/spr/expr/spr_ito_01_fe.png"
+# [表] spr_ito_01_ne.png  普通
+image spr_ito_01_ne = "images/spr/expr/spr_ito_01_ne.png"
+# [表] spr_ito_01_sa.png  悲伤
+image spr_ito_01_sa = "images/spr/expr/spr_ito_01_sa.png"
+# [表] spr_ito_01_su.png  惊讶
+image spr_ito_01_su = "images/spr/expr/spr_ito_01_su.png"
+# [主] spr_ito_02.png  古董房抚甲胄
+image spr_ito_02 = "images/spr/spr_ito_02.png"
+# [主] spr_ito_03.png  地狱之门内祈祷
+image spr_ito_03 = "images/spr/spr_ito_03.png"
+# [主] spr_ito_04.png  唱片机前聆听
+image spr_ito_04 = "images/spr/spr_ito_04.png"
+# [主] spr_ito_05.png  烛下写信
+image spr_ito_05 = "images/spr/spr_ito_05.png"
+# [服] spr_ito_cl_robe.png  青色睡袍
+image spr_ito_cl_robe = "images/spr/cl/spr_ito_cl_robe.png"
+# [主] spr_kanae_01.png  单人基准_侧发髻持扑克牌
+image spr_kanae_01 = "images/spr/spr_kanae_01.png"
+# [表] spr_kanae_01_an.png  闹别扭
+image spr_kanae_01_an = "images/spr/expr/spr_kanae_01_an.png"
+# [表] spr_kanae_01_cl.png  平静
+image spr_kanae_01_cl = "images/spr/expr/spr_kanae_01_cl.png"
+# [表] spr_kanae_01_co.png  困惑
+image spr_kanae_01_co = "images/spr/expr/spr_kanae_01_co.png"
+# [表] spr_kanae_01_ne.png  普通
+image spr_kanae_01_ne = "images/spr/expr/spr_kanae_01_ne.png"
+# [表] spr_kanae_01_ns.png  紧张
+image spr_kanae_01_ns = "images/spr/expr/spr_kanae_01_ns.png"
+# [表] spr_kanae_01_sh.png  娇羞
+image spr_kanae_01_sh = "images/spr/expr/spr_kanae_01_sh.png"
+# [表] spr_kanae_01_sm.png  微笑
+image spr_kanae_01_sm = "images/spr/expr/spr_kanae_01_sm.png"
+# [表] spr_kanae_01_su.png  惊讶
+image spr_kanae_01_su = "images/spr/expr/spr_kanae_01_su.png"
+# [主] spr_kanae_02.png  单人半身标准像
+image spr_kanae_02 = "images/spr/spr_kanae_02.png"
+# [主] spr_kanae_03.png  手持扑克牌
+image spr_kanae_03 = "images/spr/spr_kanae_03.png"
+# [主] spr_kanae_04.png  歪头天真发问
+image spr_kanae_04 = "images/spr/spr_kanae_04.png"
+# [主] spr_kanae_05.png  与姐姐同时开口立体声
+image spr_kanae_05 = "images/spr/spr_kanae_05.png"
+# [主] spr_kawaramachi_01.png  书房写信
+image spr_kawaramachi_01 = "images/spr/spr_kawaramachi_01.png"
+# [表] spr_kawaramachi_01_cl.png  冷静
+image spr_kawaramachi_01_cl = "images/spr/expr/spr_kawaramachi_01_cl.png"
+# [表] spr_kawaramachi_01_co.png  困惑
+image spr_kawaramachi_01_co = "images/spr/expr/spr_kawaramachi_01_co.png"
+# [表] spr_kawaramachi_01_de.png  坚定
+image spr_kawaramachi_01_de = "images/spr/expr/spr_kawaramachi_01_de.png"
+# [表] spr_kawaramachi_01_mk.png  嘲讽
+image spr_kawaramachi_01_mk = "images/spr/expr/spr_kawaramachi_01_mk.png"
+# [表] spr_kawaramachi_01_ne.png  普通
+image spr_kawaramachi_01_ne = "images/spr/expr/spr_kawaramachi_01_ne.png"
+# [表] spr_kawaramachi_01_se.png  严肃
+image spr_kawaramachi_01_se = "images/spr/expr/spr_kawaramachi_01_se.png"
+# [表] spr_kawaramachi_01_sm.png  微笑
+image spr_kawaramachi_01_sm = "images/spr/expr/spr_kawaramachi_01_sm.png"
+# [表] spr_kawaramachi_01_su.png  惊讶
+image spr_kawaramachi_01_su = "images/spr/expr/spr_kawaramachi_01_su.png"
+# [主] spr_kawaramachi_02.png  车站月台宣传海报前
+image spr_kawaramachi_02 = "images/spr/spr_kawaramachi_02.png"
+# [主] spr_kawaramachi_03.png  手持宣传单
+image spr_kawaramachi_03 = "images/spr/spr_kawaramachi_03.png"
+# [主] spr_kawaramachi_04.png  电视广告拍摄现场
+image spr_kawaramachi_04 = "images/spr/spr_kawaramachi_04.png"
+# [主] spr_kawaramachi_05.png  报纸广告栏
+image spr_kawaramachi_05 = "images/spr/spr_kawaramachi_05.png"
+# [主] spr_kisarazu_01.png  扶手椅基准
+image spr_kisarazu_01 = "images/spr/spr_kisarazu_01.png"
+# [表] spr_kisarazu_01_cl.png  冷静
+image spr_kisarazu_01_cl = "images/spr/expr/spr_kisarazu_01_cl.png"
+# [表] spr_kisarazu_01_co.png  困惑
+image spr_kisarazu_01_co = "images/spr/expr/spr_kisarazu_01_co.png"
+# [表] spr_kisarazu_01_de.png  坚定
+image spr_kisarazu_01_de = "images/spr/expr/spr_kisarazu_01_de.png"
+# [表] spr_kisarazu_01_mk.png  讥诮
+image spr_kisarazu_01_mk = "images/spr/expr/spr_kisarazu_01_mk.png"
+# [表] spr_kisarazu_01_ne.png  普通
+image spr_kisarazu_01_ne = "images/spr/expr/spr_kisarazu_01_ne.png"
+# [表] spr_kisarazu_01_sm.png  微笑
+image spr_kisarazu_01_sm = "images/spr/expr/spr_kisarazu_01_sm.png"
+# [表] spr_kisarazu_01_su.png  惊讶
+image spr_kisarazu_01_su = "images/spr/expr/spr_kisarazu_01_su.png"
+# [表] spr_kisarazu_01_ti.png  疲惫
+image spr_kisarazu_01_ti = "images/spr/expr/spr_kisarazu_01_ti.png"
+# [主] spr_kisarazu_02.png  玄关挑帽檐
+image spr_kisarazu_02 = "images/spr/spr_kisarazu_02.png"
+# [主] spr_kisarazu_03.png  地狱之门举灯
+image spr_kisarazu_03 = "images/spr/spr_kisarazu_03.png"
+# [主] spr_kisarazu_04.png  中庭枯树回眸
+image spr_kisarazu_04 = "images/spr/spr_kisarazu_04.png"
+# [主] spr_kisarazu_05.png  会客室挑绷子
+image spr_kisarazu_05 = "images/spr/spr_kisarazu_05.png"
+# [服] spr_kisarazu_cl_coat.png  大衣
+image spr_kisarazu_cl_coat = "images/spr/cl/spr_kisarazu_cl_coat.png"
+# [主] spr_kozuki_01.png  枯林吸烟
+image spr_kozuki_01 = "images/spr/spr_kozuki_01.png"
+# [表] spr_kozuki_01_an.png  愤怒
+image spr_kozuki_01_an = "images/spr/expr/spr_kozuki_01_an.png"
+# [表] spr_kozuki_01_cl.png  冷静
+image spr_kozuki_01_cl = "images/spr/expr/spr_kozuki_01_cl.png"
+# [表] spr_kozuki_01_co.png  困惑
+image spr_kozuki_01_co = "images/spr/expr/spr_kozuki_01_co.png"
+# [表] spr_kozuki_01_mk.png  嘲讽
+image spr_kozuki_01_mk = "images/spr/expr/spr_kozuki_01_mk.png"
+# [表] spr_kozuki_01_ne.png  普通
+image spr_kozuki_01_ne = "images/spr/expr/spr_kozuki_01_ne.png"
+# [表] spr_kozuki_01_sm.png  微笑
+image spr_kozuki_01_sm = "images/spr/expr/spr_kozuki_01_sm.png"
+# [表] spr_kozuki_01_su.png  惊讶
+image spr_kozuki_01_su = "images/spr/expr/spr_kozuki_01_su.png"
+# [表] spr_kozuki_01_ti.png  疲惫
+image spr_kozuki_01_ti = "images/spr/expr/spr_kozuki_01_ti.png"
+# [主] spr_kozuki_02.png  雪地仰望苍鸦城
+image spr_kozuki_02 = "images/spr/spr_kozuki_02.png"
+# [主] spr_kozuki_03.png  深夜书房伏案
+image spr_kozuki_03 = "images/spr/spr_kozuki_03.png"
+# [主] spr_kozuki_04.png  门口惊骇
+image spr_kozuki_04 = "images/spr/spr_kozuki_04.png"
+# [主] spr_kozuki_05.png  凉亭读书
+image spr_kozuki_05 = "images/spr/spr_kozuki_05.png"
+# [服] spr_kozuki_cl_cloak.png  披长袍
+image spr_kozuki_cl_cloak = "images/spr/cl/spr_kozuki_cl_cloak.png"
+# [主] spr_makkato_01.png  玄关扶帽檐
+image spr_makkato_01 = "images/spr/spr_makkato_01.png"
+# [表] spr_makkato_01_an.png  愤怒
+image spr_makkato_01_an = "images/spr/expr/spr_makkato_01_an.png"
+# [表] spr_makkato_01_cl.png  冷静
+image spr_makkato_01_cl = "images/spr/expr/spr_makkato_01_cl.png"
+# [表] spr_makkato_01_co.png  困惑
+image spr_makkato_01_co = "images/spr/expr/spr_makkato_01_co.png"
+# [表] spr_makkato_01_de.png  自信
+image spr_makkato_01_de = "images/spr/expr/spr_makkato_01_de.png"
+# [表] spr_makkato_01_mk.png  傲慢
+image spr_makkato_01_mk = "images/spr/expr/spr_makkato_01_mk.png"
+# [表] spr_makkato_01_ne.png  普通
+image spr_makkato_01_ne = "images/spr/expr/spr_makkato_01_ne.png"
+# [表] spr_makkato_01_sm.png  微笑
+image spr_makkato_01_sm = "images/spr/expr/spr_makkato_01_sm.png"
+# [表] spr_makkato_01_su.png  惊讶
+image spr_makkato_01_su = "images/spr/expr/spr_makkato_01_su.png"
+# [表] spr_makkato_01_ti.png  疲惫（2026-10-07 新生成补漏）
+image spr_makkato_01_ti = "images/spr/expr/spr_makkato_01_ti.png"
+# [表] spr_makkato_01_fe.png  惊恐（2026-10-07 新生成补漏）
+image spr_makkato_01_fe = "images/spr/expr/spr_makkato_01_fe.png"
+# [主] spr_makkato_02.png  门厅台阶俯视
+image spr_makkato_02 = "images/spr/spr_makkato_02.png"
+# [主] spr_makkato_03.png  沙龙壁炉讥诮
+image spr_makkato_03 = "images/spr/spr_makkato_03.png"
+# [主] spr_makkato_04.png  中庭喷水池
+image spr_makkato_04 = "images/spr/spr_makkato_04.png"
+# [主] spr_makkato_05.png  书室执书讥诮
+image spr_makkato_05 = "images/spr/spr_makkato_05.png"
+# [服] spr_makkato_cl_capeless.png  脱斗篷室内
+image spr_makkato_cl_capeless = "images/spr/cl/spr_makkato_cl_capeless.png"
+# [主] spr_marie_01.png  单人基准_居中低发髻抱福尔摩斯
+image spr_marie_01 = "images/spr/spr_marie_01.png"
+# [表] spr_marie_01_an.png  生气
+image spr_marie_01_an = "images/spr/expr/spr_marie_01_an.png"
+# [表] spr_marie_01_co.png  困惑
+image spr_marie_01_co = "images/spr/expr/spr_marie_01_co.png"
+# [表] spr_marie_01_ne.png  普通
+image spr_marie_01_ne = "images/spr/expr/spr_marie_01_ne.png"
+# [表] spr_marie_01_pr.png  得意
+image spr_marie_01_pr = "images/spr/expr/spr_marie_01_pr.png"
+# [表] spr_marie_01_sh.png  害羞
+image spr_marie_01_sh = "images/spr/expr/spr_marie_01_sh.png"
+# [表] spr_marie_01_sm.png  微笑
+image spr_marie_01_sm = "images/spr/expr/spr_marie_01_sm.png"
+# [表] spr_marie_01_su.png  惊讶
+image spr_marie_01_su = "images/spr/expr/spr_marie_01_su.png"
+# [表] spr_marie_01_ti.png  疲惫
+image spr_marie_01_ti = "images/spr/expr/spr_marie_01_ti.png"
+# [主] spr_marie_02.png  单人半身标准像
+image spr_marie_02 = "images/spr/spr_marie_02.png"
+# [主] spr_marie_03.png  手持青少年版福尔摩斯
+image spr_marie_03 = "images/spr/spr_marie_03.png"
+# [主] spr_marie_04.png  率先向访客发问
+image spr_marie_04 = "images/spr/spr_marie_04.png"
+# [主] spr_marie_05.png  与妹妹同时开口立体声
+image spr_marie_05 = "images/spr/spr_marie_05.png"
+# [主] spr_mitsue_01.png  白裙捧书
+image spr_mitsue_01 = "images/spr/spr_mitsue_01.png"
+# [表] spr_mitsue_01_cg.png  咳嗽
+image spr_mitsue_01_cg = "images/spr/expr/spr_mitsue_01_cg.png"
+# [表] spr_mitsue_01_cl.png  平静
+image spr_mitsue_01_cl = "images/spr/expr/spr_mitsue_01_cl.png"
+# [表] spr_mitsue_01_fe.png  恐惧
+image spr_mitsue_01_fe = "images/spr/expr/spr_mitsue_01_fe.png"
+# [表] spr_mitsue_01_ne.png  普通
+image spr_mitsue_01_ne = "images/spr/expr/spr_mitsue_01_ne.png"
+# [表] spr_mitsue_01_sa.png  悲伤
+image spr_mitsue_01_sa = "images/spr/expr/spr_mitsue_01_sa.png"
+# [表] spr_mitsue_01_sh.png  害羞
+image spr_mitsue_01_sh = "images/spr/expr/spr_mitsue_01_sh.png"
+# [表] spr_mitsue_01_sm.png  微笑
+image spr_mitsue_01_sm = "images/spr/expr/spr_mitsue_01_sm.png"
+# [表] spr_mitsue_01_su.png  惊讶
+image spr_mitsue_01_su = "images/spr/expr/spr_mitsue_01_su.png"
+# [主] spr_mitsue_02.png  礼拜堂管风琴弹奏
+image spr_mitsue_02 = "images/spr/spr_mitsue_02.png"
+# [主] spr_mitsue_03.png  中庭长椅咳嗽
+image spr_mitsue_03 = "images/spr/spr_mitsue_03.png"
+# [主] spr_mitsue_04.png  楼梯平台抱肩
+image spr_mitsue_04 = "images/spr/spr_mitsue_04.png"
+# [主] spr_mitsue_05.png  窗边苍白侧脸
+image spr_mitsue_05 = "images/spr/spr_mitsue_05.png"
+# [主] spr_nakamori_01.png  标准
+image spr_nakamori_01 = "images/spr/spr_nakamori_01.png"
+# [主] spr_shiizuki_01.png  地牢抱膝
+image spr_shiizuki_01 = "images/spr/spr_shiizuki_01.png"
+# [表] spr_shiizuki_01_an.png  怨恨
+image spr_shiizuki_01_an = "images/spr/expr/spr_shiizuki_01_an.png"
+# [表] spr_shiizuki_01_bw.png  苦笑
+image spr_shiizuki_01_bw = "images/spr/expr/spr_shiizuki_01_bw.png"
+# [表] spr_shiizuki_01_cl.png  平静
+image spr_shiizuki_01_cl = "images/spr/expr/spr_shiizuki_01_cl.png"
+# [表] spr_shiizuki_01_de.png  坚定
+image spr_shiizuki_01_de = "images/spr/expr/spr_shiizuki_01_de.png"
+# [表] spr_shiizuki_01_ne.png  普通
+image spr_shiizuki_01_ne = "images/spr/expr/spr_shiizuki_01_ne.png"
+# [表] spr_shiizuki_01_sa.png  垂泪
+image spr_shiizuki_01_sa = "images/spr/expr/spr_shiizuki_01_sa.png"
+# [表] spr_shiizuki_01_su.png  震惊
+image spr_shiizuki_01_su = "images/spr/expr/spr_shiizuki_01_su.png"
+# [表] spr_shiizuki_01_ti.png  疲惫
+image spr_shiizuki_01_ti = "images/spr/expr/spr_shiizuki_01_ti.png"
+# [主] spr_shiizuki_02.png  地牢铁链束缚
+image spr_shiizuki_02 = "images/spr/spr_shiizuki_02.png"
+# [主] spr_shiizuki_03.png  牢房微光下端坐
+image spr_shiizuki_03 = "images/spr/spr_shiizuki_03.png"
+# [主] spr_shiizuki_04.png  怀抱婴儿
+image spr_shiizuki_04 = "images/spr/spr_shiizuki_04.png"
+# [主] spr_shiizuki_05.png  护身符前祈祷
+image spr_shiizuki_05 = "images/spr/spr_shiizuki_05.png"
+# [主] spr_shizuma_01.png  浴室扶墙
+image spr_shizuma_01 = "images/spr/spr_shizuma_01.png"
+# [表] spr_shizuma_01_an.png  暴怒
+image spr_shizuma_01_an = "images/spr/expr/spr_shizuma_01_an.png"
+# [表] spr_shizuma_01_mk.png  嗤笑
+image spr_shizuma_01_mk = "images/spr/expr/spr_shizuma_01_mk.png"
+# [表] spr_shizuma_01_ne.png  普通
+image spr_shizuma_01_ne = "images/spr/expr/spr_shizuma_01_ne.png"
+# [表] spr_shizuma_01_ns.png  紧张
+image spr_shizuma_01_ns = "images/spr/expr/spr_shizuma_01_ns.png"
+# [表] spr_shizuma_01_sh.png  害羞
+image spr_shizuma_01_sh = "images/spr/expr/spr_shizuma_01_sh.png"
+# [表] spr_shizuma_01_sm.png  微笑
+image spr_shizuma_01_sm = "images/spr/expr/spr_shizuma_01_sm.png"
+# [表] spr_shizuma_01_su.png  震惊
+image spr_shizuma_01_su = "images/spr/expr/spr_shizuma_01_su.png"
+# [表] spr_shizuma_01_ti.png  颓丧
+image spr_shizuma_01_ti = "images/spr/expr/spr_shizuma_01_ti.png"
+# [主] spr_shizuma_02.png  门口瞪视侦探
+image spr_shizuma_02 = "images/spr/spr_shizuma_02.png"
+# [主] spr_shizuma_03.png  楼梯扶手旁冷笑
+image spr_shizuma_03 = "images/spr/spr_shizuma_03.png"
+# [主] spr_shizuma_04.png  房间内踱步
+image spr_shizuma_04 = "images/spr/spr_shizuma_04.png"
+# [主] spr_shizuma_05.png  窗边吸烟
+image spr_shizuma_05 = "images/spr/spr_shizuma_05.png"
+# [服] spr_shizuma_cl_bath.png  浴室浴巾
+image spr_shizuma_cl_bath = "images/spr/cl/spr_shizuma_cl_bath.png"
+# [服] spr_shizuma_cl_travel.png  厚外套旅行包
+image spr_shizuma_cl_travel = "images/spr/cl/spr_shizuma_cl_travel.png"
+# [主] spr_sugihiko_01.png  客厅拘谨
+image spr_sugihiko_01 = "images/spr/spr_sugihiko_01.png"
+# [表] spr_sugihiko_01_bw.png  苦笑
+image spr_sugihiko_01_bw = "images/spr/expr/spr_sugihiko_01_bw.png"
+# [表] spr_sugihiko_01_cl.png  平静
+image spr_sugihiko_01_cl = "images/spr/expr/spr_sugihiko_01_cl.png"
+# [表] spr_sugihiko_01_fe.png  惊恐
+image spr_sugihiko_01_fe = "images/spr/expr/spr_sugihiko_01_fe.png"
+# [表] spr_sugihiko_01_ne.png  普通
+image spr_sugihiko_01_ne = "images/spr/expr/spr_sugihiko_01_ne.png"
+# [表] spr_sugihiko_01_ns.png  焦虑
+image spr_sugihiko_01_ns = "images/spr/expr/spr_sugihiko_01_ns.png"
+# [表] spr_sugihiko_01_sa.png  悲伤
+image spr_sugihiko_01_sa = "images/spr/expr/spr_sugihiko_01_sa.png"
+# [表] spr_sugihiko_01_sh.png  害羞
+image spr_sugihiko_01_sh = "images/spr/expr/spr_sugihiko_01_sh.png"
+# [表] spr_sugihiko_01_su.png  惊讶
+image spr_sugihiko_01_su = "images/spr/expr/spr_sugihiko_01_su.png"
+# [主] spr_sugihiko_02.png  沙发听钢琴曲
+image spr_sugihiko_02 = "images/spr/spr_sugihiko_02.png"
+# [主] spr_sugihiko_03.png  向侦探鞠躬委托
+image spr_sugihiko_03 = "images/spr/spr_sugihiko_03.png"
+# [主] spr_sugihiko_04.png  楼梯上回首
+image spr_sugihiko_04 = "images/spr/spr_sugihiko_04.png"
+# [主] spr_sugihiko_05.png  书房握拳焦虑
+image spr_sugihiko_05 = "images/spr/spr_sugihiko_05.png"
+# [服] spr_sugihiko_cl_lantern.png  油灯
+image spr_sugihiko_cl_lantern = "images/spr/cl/spr_sugihiko_cl_lantern.png"
+# [主] spr_tashima_01.png  书斋端坐
+image spr_tashima_01 = "images/spr/spr_tashima_01.png"
+# [表] spr_tashima_01_an.png  愤怒
+image spr_tashima_01_an = "images/spr/expr/spr_tashima_01_an.png"
+# [表] spr_tashima_01_de.png  坚定
+image spr_tashima_01_de = "images/spr/expr/spr_tashima_01_de.png"
+# [表] spr_tashima_01_ey.png  闭目
+image spr_tashima_01_ey = "images/spr/expr/spr_tashima_01_ey.png"
+# [表] spr_tashima_01_mk.png  嘲讽
+image spr_tashima_01_mk = "images/spr/expr/spr_tashima_01_mk.png"
+# [表] spr_tashima_01_ne.png  普通
+image spr_tashima_01_ne = "images/spr/expr/spr_tashima_01_ne.png"
+# [表] spr_tashima_01_se.png  严肃
+image spr_tashima_01_se = "images/spr/expr/spr_tashima_01_se.png"
+# [表] spr_tashima_01_sm.png  微笑
+image spr_tashima_01_sm = "images/spr/expr/spr_tashima_01_sm.png"
+# [表] spr_tashima_01_ti.png  疲惫
+image spr_tashima_01_ti = "images/spr/expr/spr_tashima_01_ti.png"
+# [主] spr_tashima_02.png  肖像画前站立
+image spr_tashima_02 = "images/spr/spr_tashima_02.png"
+# [主] spr_tashima_03.png  军装旧照
+image spr_tashima_03 = "images/spr/spr_tashima_03.png"
+# [主] spr_tashima_04.png  书房挥毫
+image spr_tashima_04 = "images/spr/spr_tashima_04.png"
+# [主] spr_tashima_05.png  主持家族会议
+image spr_tashima_05 = "images/spr/spr_tashima_05.png"
+# [服] spr_tashima_cl_military.png  军装
+image spr_tashima_cl_military = "images/spr/cl/spr_tashima_cl_military.png"
+# [服] spr_tashima_cl_sickbed.png  病榻服
+image spr_tashima_cl_sickbed = "images/spr/cl/spr_tashima_cl_sickbed.png"
+# [主] spr_tsujimura_01.png  门厅记事本
+image spr_tsujimura_01 = "images/spr/spr_tsujimura_01.png"
+# [表] spr_tsujimura_01_an.png  愤怒
+image spr_tsujimura_01_an = "images/spr/expr/spr_tsujimura_01_an.png"
+# [表] spr_tsujimura_01_cl.png  冷静
+image spr_tsujimura_01_cl = "images/spr/expr/spr_tsujimura_01_cl.png"
+# [表] spr_tsujimura_01_co.png  困惑
+image spr_tsujimura_01_co = "images/spr/expr/spr_tsujimura_01_co.png"
+# [表] spr_tsujimura_01_fe.png  惊恐
+image spr_tsujimura_01_fe = "images/spr/expr/spr_tsujimura_01_fe.png"
+# [表] spr_tsujimura_01_ne.png  普通
+image spr_tsujimura_01_ne = "images/spr/expr/spr_tsujimura_01_ne.png"
+# [表] spr_tsujimura_01_se.png  严肃
+image spr_tsujimura_01_se = "images/spr/expr/spr_tsujimura_01_se.png"
+# [表] spr_tsujimura_01_sm.png  微笑
+image spr_tsujimura_01_sm = "images/spr/expr/spr_tsujimura_01_sm.png"
+# [表] spr_tsujimura_01_su.png  惊讶
+image spr_tsujimura_01_su = "images/spr/expr/spr_tsujimura_01_su.png"
+# [主] spr_tsujimura_02.png  现场指挥搜查
+image spr_tsujimura_02 = "images/spr/spr_tsujimura_02.png"
+# [主] spr_tsujimura_03.png  与木更津寒暄
+image spr_tsujimura_03 = "images/spr/spr_tsujimura_03.png"
+# [主] spr_tsujimura_04.png  举杯饮酒
+image spr_tsujimura_04 = "images/spr/spr_tsujimura_04.png"
+# [主] spr_tsujimura_05.png  斥责堀井
+image spr_tsujimura_05 = "images/spr/spr_tsujimura_05.png"
+# [服] spr_tsujimura_cl_trench.png  风衣
+image spr_tsujimura_cl_trench = "images/spr/cl/spr_tsujimura_cl_trench.png"
+# [主] spr_unebi_01.png  走廊背手
+image spr_unebi_01 = "images/spr/spr_unebi_01.png"
+# [表] spr_unebi_01_co.png  困惑
+image spr_unebi_01_co = "images/spr/expr/spr_unebi_01_co.png"
+# [表] spr_unebi_01_de.png  坚定
+image spr_unebi_01_de = "images/spr/expr/spr_unebi_01_de.png"
+# [表] spr_unebi_01_ne.png  普通
+image spr_unebi_01_ne = "images/spr/expr/spr_unebi_01_ne.png"
+# [表] spr_unebi_01_se.png  严厉
+image spr_unebi_01_se = "images/spr/expr/spr_unebi_01_se.png"
+# [表] spr_unebi_01_sm.png  微笑
+image spr_unebi_01_sm = "images/spr/expr/spr_unebi_01_sm.png"
+# [表] spr_unebi_01_su.png  惊讶
+image spr_unebi_01_su = "images/spr/expr/spr_unebi_01_su.png"
+# [表] spr_unebi_01_th.png  沉思
+image spr_unebi_01_th = "images/spr/expr/spr_unebi_01_th.png"
+# [表] spr_unebi_01_ti.png  疲惫
+image spr_unebi_01_ti = "images/spr/expr/spr_unebi_01_ti.png"
+# [主] spr_unebi_02.png  会客室端坐审问
+image spr_unebi_02 = "images/spr/spr_unebi_02.png"
+# [主] spr_unebi_03.png  楼梯口回身
+image spr_unebi_03 = "images/spr/spr_unebi_03.png"
+# [主] spr_unebi_04.png  肖像画下驻足
+image spr_unebi_04 = "images/spr/spr_unebi_04.png"
+# [主] spr_unebi_05.png  雨窗前独酌
+image spr_unebi_05 = "images/spr/spr_unebi_05.png"
+# [服] spr_unebi_cl_shirt.png  白衬衣开衫
+image spr_unebi_cl_shirt = "images/spr/cl/spr_unebi_cl_shirt.png"
+# [主] spr_yamabe_01.png  后门搓帽
+image spr_yamabe_01 = "images/spr/spr_yamabe_01.png"
+# [表] spr_yamabe_01_cl.png  平静
+image spr_yamabe_01_cl = "images/spr/expr/spr_yamabe_01_cl.png"
+# [表] spr_yamabe_01_co.png  困惑
+image spr_yamabe_01_co = "images/spr/expr/spr_yamabe_01_co.png"
+# [表] spr_yamabe_01_ne.png  普通
+image spr_yamabe_01_ne = "images/spr/expr/spr_yamabe_01_ne.png"
+# [表] spr_yamabe_01_ns.png  紧张
+image spr_yamabe_01_ns = "images/spr/expr/spr_yamabe_01_ns.png"
+# [表] spr_yamabe_01_sa.png  愁苦
+image spr_yamabe_01_sa = "images/spr/expr/spr_yamabe_01_sa.png"
+# [表] spr_yamabe_01_sh.png  羞赧
+image spr_yamabe_01_sh = "images/spr/expr/spr_yamabe_01_sh.png"
+# [表] spr_yamabe_01_sm.png  陪笑
+image spr_yamabe_01_sm = "images/spr/expr/spr_yamabe_01_sm.png"
+# [表] spr_yamabe_01_su.png  惊慌
+image spr_yamabe_01_su = "images/spr/expr/spr_yamabe_01_su.png"
+# [主] spr_yamabe_02.png  抡木槌修理扶手
+image spr_yamabe_02 = "images/spr/spr_yamabe_02.png"
+# [主] spr_yamabe_03.png  查看楼梯裂缝
+image spr_yamabe_03 = "images/spr/spr_yamabe_03.png"
+# [主] spr_yamabe_04.png  被撞见时局促
+image spr_yamabe_04 = "images/spr/spr_yamabe_04.png"
+# [主] spr_yamabe_05.png  走廊擦汗
+image spr_yamabe_05 = "images/spr/spr_yamabe_05.png"
+# [服] spr_yamabe_cl_strawhat.png  斗笠
+image spr_yamabe_cl_strawhat = "images/spr/cl/spr_yamabe_cl_strawhat.png"
+# [主] spr_yugao_01.png  肖像画前
+image spr_yugao_01 = "images/spr/spr_yugao_01.png"
+# [表] spr_yugao_01_an.png  愤怒
+image spr_yugao_01_an = "images/spr/expr/spr_yugao_01_an.png"
+# [表] spr_yugao_01_cl.png  冷静
+image spr_yugao_01_cl = "images/spr/expr/spr_yugao_01_cl.png"
+# [批 yugao21_20261025 · 🔴 2026-10-25 专家团裁定退役] 本家族 10 行声明已注释退役（原样留痕，可追溯）：
+#   `expr/` 下 8 对差分与 spr_yugao_01_* **md5 逐对完全相同**（字节级零差异）⇒ 属纯冗余副本，非另一套美术。
+#   12 处脚本引用已统一替换为 01 家族（d2:1／d3:10／d7:1，三文件行数零位移）；01 家族图片与 bbox 表项全在位。
+#   ⛔ 勿恢复：将来若要「新版全身像／露出黑礼服」，须**新增**美术并按规范登记 bbox/DISP_H，⛔ 不是复名。
+# [表] spr_yugao_01_fe.png  恐惧
+image spr_yugao_01_fe = "images/spr/expr/spr_yugao_01_fe.png"
+# [表] spr_yugao_01_ne.png  普通
+image spr_yugao_01_ne = "images/spr/expr/spr_yugao_01_ne.png"
+# [表] spr_yugao_01_sa.png  悲伤
+image spr_yugao_01_sa = "images/spr/expr/spr_yugao_01_sa.png"
+# [表] spr_yugao_01_sh.png  娇羞
+image spr_yugao_01_sh = "images/spr/expr/spr_yugao_01_sh.png"
+# [表] spr_yugao_01_sm.png  微笑
+image spr_yugao_01_sm = "images/spr/expr/spr_yugao_01_sm.png"
+# [表] spr_yugao_01_su.png  惊讶
+image spr_yugao_01_su = "images/spr/expr/spr_yugao_01_su.png"
+# [主] spr_yugao_02.png  阳台望蝶
+image spr_yugao_02 = "images/spr/spr_yugao_02.png"
+# [主] spr_yugao_03.png  长桌冷眼旁观
+image spr_yugao_03 = "images/spr/spr_yugao_03.png"
+# [主] spr_yugao_04.png  礼拜堂管风琴
+image spr_yugao_04 = "images/spr/spr_yugao_04.png"
+# [主] spr_yugao_05.png  图书室读外文书
+image spr_yugao_05 = "images/spr/spr_yugao_05.png"
+# [服] spr_yugao_cl_bed.png  卧床憔悴服
+image spr_yugao_cl_bed = "images/spr/cl/spr_yugao_cl_bed.png"
+# [主] spr_miyako_01.png  伙房女佣端托盘（2026-10-23 批 A · 宫古）
+image spr_miyako_01 = "images/spr/spr_miyako_01.png"
+## ── 2026-11-08 主包外发 32 张收口落位（本会话出图并接线）──
+## 来源：assets/generated/delivered/*.png（服务端 generate_image 出图，收口管线裁水印→透明化→归一 1024x1400）
+image spr_kisarazu_01_an = "images/spr/expr/spr_kisarazu_01_an.png"  # 木更津·怒表情差分（基准 spr_kisarazu_01，主包 32 张之一）
+image spr_kisarazu_01_fe = "images/spr/expr/spr_kisarazu_01_fe.png"  # 木更津·惊表情差分（基准 spr_kisarazu_01，主包 32 张之一）

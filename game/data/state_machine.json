@@ -1,0 +1,575 @@
+{
+  "schema_version": "1.2",
+  "title": "《有翼之暗》全作状态机（edges 扩展版）",
+  "subtitle": "三周目泳道 × 六层 × N1–N6′ · 可执行蓝图",
+  "authority": "真相圣经开发版 10644 行（唯一 master）· 状态机设计阶段5_20260913 · 结局矩阵",
+  "design_note": "阶段 5 方法论（分支点/Flag/锁钥匙/收敛点/Lock&Key/死锁·捷径）全作落地。edges schema：from/to/type(choice|auto|gate)/lock(获取前置)/unlock(达成写入)/fallback(兜底去向)/playthrough(1|2|3)。死锁 #1–#4 由 D-29～D-32 裁定闭合，L2 链修正已并入。⛔ 开发期变量（D-## 裁定号）不进入运行时。",
+  "playthroughs": {
+    "1": "一周目 · L1–L4 主线（N1–N4）",
+    "2": "二周目 · L5（N5′）",
+    "3": "三周目 · L6（N6′，需二周目已接受 L5）"
+  },
+  "nodes": [
+    {
+      "id": "START",
+      "type": "auto",
+      "chapter": 1,
+      "playthrough": 1,
+      "title": "发端：被请进苍鸦城"
+    },
+    {
+      "id": "ACCUM",
+      "type": "auto",
+      "chapter": "1–5",
+      "playthrough": 1,
+      "title": "纯积累期（无 N 节点）",
+      "note": "信息投放表「能推出」逐章非空"
+    },
+    {
+      "id": "N1_ARRIVAL",
+      "type": "choice",
+      "chapter": 6,
+      "playthrough": 1,
+      "layer_gate": "L1",
+      "title": "头藏在哪？（四选一·伪而致命）",
+      "locked_by": [
+        "R01",
+        "R02"
+      ],
+      "desc": "全场唯一选错即 E0 的节点；悬项：是否改「搜查落空→指认容器」（⏸ 待拍板，按现制建模）"
+    },
+    {
+      "id": "L1",
+      "type": "layer",
+      "layer": "L1",
+      "chapter": "6–7",
+      "playthrough": 1,
+      "title": "第一层 · 演出说（木更津）"
+    },
+    {
+      "id": "N2_STANCE",
+      "type": "choice",
+      "chapter": 7,
+      "playthrough": 1,
+      "layer_gate": "L2",
+      "title": "麦卡托指控木更津，你站谁？",
+      "locked_by": [
+        "R05",
+        "R26"
+      ],
+      "desc": "D-29：R05 已提前到第七章（麦卡托演说，与 R26 同场、先 R05 后 R26）"
+    },
+    {
+      "id": "L2",
+      "type": "layer",
+      "layer": "L2",
+      "chapter": "7–9",
+      "playthrough": 1,
+      "title": "第二层 · 状况构筑（麦卡托）",
+      "note": "L2 链修正（D-31/D-32）：步 4＝H26 · 步 7＝H25 · 步 18 证据章＝七（L6792）"
+    },
+    {
+      "id": "N3_VOTE",
+      "type": "choice",
+      "chapter": 9,
+      "playthrough": 1,
+      "layer_gate": "L3",
+      "title": "木更津指认雾绘，你是否附和？（三态）",
+      "options": [
+        {
+          "label": "反对",
+          "lock": [
+            "R08"
+          ],
+          "to": "L4_BASE",
+          "note": "D-30：R08 九章内材料齐（H15 L7856／L7868／L8182）早于表决 L8218；⛔ 生死之门（L8336）属 L4 态不当前置"
+        },
+        {
+          "label": "附和",
+          "lock": [
+            "R06",
+            "R07",
+            "R25"
+          ],
+          "to": "E3"
+        },
+        {
+          "label": "（皆无）",
+          "lock": [],
+          "fallback": "E2",
+          "note": "正确选项不出现→自然停在 L2"
+        }
+      ]
+    },
+    {
+      "id": "L4_BASE",
+      "type": "layer",
+      "layer": "L4",
+      "chapter": "10",
+      "playthrough": 1,
+      "title": "第四层 · 安娜斯塔西亚（香月陈词）"
+    },
+    {
+      "id": "N4_ACCUSE",
+      "type": "choice",
+      "chapter": 10,
+      "playthrough": 1,
+      "layer_gate": "L4",
+      "title": "香月对质黑影，指认谁？",
+      "locked_by": [
+        "R08",
+        "R09",
+        "R10"
+      ],
+      "desc": "指认+变体：E4 四终局（A/C/D/E）；⛔ 变体 B＝P3 批注槽非终点（D-20）；Q11 前史补注＝必带"
+    },
+    {
+      "id": "N5PT_MARK",
+      "type": "choice",
+      "chapter": "二周目终章后（复盘）",
+      "playthrough": 2,
+      "layer_gate": "L5",
+      "title": "你是否回头？（批注回溯·亲手组合）",
+      "locked_by": [
+        "R11",
+        "R12",
+        "R13",
+        "STEP15"
+      ],
+      "desc": "无发表者（#8）；C.3b 批注不随回档消失；标记满→L5 解锁"
+    },
+    {
+      "id": "L5",
+      "type": "layer",
+      "layer": "L5",
+      "chapter": "二周目",
+      "playthrough": 2,
+      "title": "第五层 · 执笔者（香月）"
+    },
+    {
+      "id": "N6PT_META",
+      "type": "choice",
+      "chapter": "三周目 · L5 终局画面",
+      "playthrough": 3,
+      "layer_gate": "L6",
+      "title": "终极表决：不接受？（世界崩坏）",
+      "locked_by": [
+        "PLAY3",
+        "L5_DONE"
+      ],
+      "desc": "唯一不靠文本 Flag 的层——考态度（行为解锁）；S/rejected_count 只作收据数据源"
+    },
+    {
+      "id": "E0",
+      "type": "ending",
+      "layer": "L0",
+      "playthrough": 1,
+      "title": "E0 无解（全错终点）",
+      "reachable": "N1 全错（3/4 概率×连续错）"
+    },
+    {
+      "id": "E1",
+      "type": "ending",
+      "layer": "L1",
+      "playthrough": 1,
+      "title": "E1 演出说"
+    },
+    {
+      "id": "E2",
+      "type": "ending",
+      "layer": "L2",
+      "playthrough": 1,
+      "title": "E2 状况构筑",
+      "desc": "既可能经 N2 站对，也可能经 N3 三态兜底"
+    },
+    {
+      "id": "E3",
+      "type": "ending",
+      "layer": "L3",
+      "playthrough": 1,
+      "title": "E3 比拟杀人",
+      "desc": "既是终点又是台阶——必须自洽到能当终点（90% 玩家停靠）"
+    },
+    {
+      "id": "E4",
+      "type": "ending",
+      "layer": "L4",
+      "playthrough": 1,
+      "title": "E4 安娜斯塔西亚（绢代定案）+ Q11 前史补注（必带）",
+      "variants": [
+        "E4-A",
+        "E4-C",
+        "E4-D",
+        "E4-E"
+      ],
+      "desc": "4 终局变体＝证据组合不同；⛔ 变体 B（P3）＝D-20 批注槽"
+    },
+    {
+      "id": "E5",
+      "type": "ending",
+      "layer": "L5",
+      "playthrough": 2,
+      "title": "E5 执笔者"
+    },
+    {
+      "id": "E6",
+      "type": "ending",
+      "layer": "L6",
+      "playthrough": 3,
+      "title": "E6 收据 → 密室庄 → 无解答",
+      "desc": "L6 链 12 步的结；不占槽位（约束 #7）；零评价直接约束控诉文本"
+    },
+    {
+      "id": "E7",
+      "type": "ending",
+      "layer": "L5（叠加）",
+      "playthrough": 2,
+      "title": "E7 镇魂曲（隐藏）",
+      "locked_by": [
+        "R18",
+        "R20",
+        "H31"
+      ],
+      "desc": "线索组合触发、不走选择点；P2 让位规则（结局矩阵待办 1）"
+    },
+    {
+      "id": "MANOR",
+      "type": "scene",
+      "chapter": "三周目",
+      "playthrough": 3,
+      "title": "密室庄（原创场景）",
+      "desc": "独立于槽位体系；「无解答的结局」"
+    },
+    {
+      "id": "EX",
+      "type": "ending",
+      "layer": "特殊",
+      "playthrough": 1,
+      "title": "EX 过早指认（猜对人、拿不出证据）"
+    },
+    {
+      "id": "ANTI",
+      "type": "ending",
+      "layer": "特殊",
+      "playthrough": 1,
+      "title": "反结局（集齐全部 P，一段独白）"
+    }
+  ],
+  "edges": [
+    {
+      "from": "START",
+      "to": "ACCUM",
+      "type": "auto",
+      "lock": [],
+      "unlock": [],
+      "fallback": null,
+      "playthrough": 1,
+      "note": "开场"
+    },
+    {
+      "from": "ACCUM",
+      "to": "N1_ARRIVAL",
+      "type": "auto",
+      "lock": [
+        "CH6"
+      ],
+      "unlock": [],
+      "fallback": null,
+      "playthrough": 1,
+      "note": "纯积累→第六章末"
+    },
+    {
+      "from": "N1_ARRIVAL",
+      "to": "L1",
+      "type": "choice",
+      "lock": [
+        "R01",
+        "R02"
+      ],
+      "unlock": [
+        "LAYER>=1"
+      ],
+      "fallback": "E0",
+      "playthrough": 1,
+      "note": "选对→L1；选错→E0（⛔ 无兜底，设计如此）"
+    },
+    {
+      "from": "L1",
+      "to": "N2_STANCE",
+      "type": "auto",
+      "lock": [
+        "CH7"
+      ],
+      "unlock": [],
+      "fallback": null,
+      "playthrough": 1,
+      "note": "七章麦卡托演说"
+    },
+    {
+      "from": "N2_STANCE",
+      "to": "L2",
+      "type": "choice",
+      "lock": [
+        "R05",
+        "R26"
+      ],
+      "unlock": [
+        "LAYER>=2"
+      ],
+      "fallback": "E1",
+      "playthrough": 1,
+      "note": "D-29：R05 七章可得；R26 第七章强制剧情（⛔ 不得改香月转述）"
+    },
+    {
+      "from": "L2",
+      "to": "N3_VOTE",
+      "type": "auto",
+      "lock": [
+        "CH9"
+      ],
+      "unlock": [],
+      "fallback": null,
+      "playthrough": 1,
+      "note": ""
+    },
+    {
+      "from": "N3_VOTE",
+      "to": "L4_BASE",
+      "type": "choice",
+      "lock": [
+        "R08"
+      ],
+      "unlock": [],
+      "fallback": null,
+      "playthrough": 1,
+      "note": "反对（D-30：R08 时序成立）"
+    },
+    {
+      "from": "N3_VOTE",
+      "to": "E3",
+      "type": "choice",
+      "lock": [
+        "R06",
+        "R07",
+        "R25"
+      ],
+      "unlock": [
+        "LAYER>=3"
+      ],
+      "fallback": null,
+      "playthrough": 1,
+      "note": "附和→L3 停层"
+    },
+    {
+      "from": "N3_VOTE",
+      "to": "E2",
+      "type": "fallback",
+      "lock": [],
+      "unlock": [],
+      "fallback": null,
+      "playthrough": 1,
+      "note": "皆无钥匙→选项不出现→自然停 L2（不存在提交失败）"
+    },
+    {
+      "from": "L4_BASE",
+      "to": "N4_ACCUSE",
+      "type": "auto",
+      "lock": [
+        "CH10"
+      ],
+      "unlock": [],
+      "fallback": null,
+      "playthrough": 1,
+      "note": ""
+    },
+    {
+      "from": "N4_ACCUSE",
+      "to": "E4",
+      "type": "choice",
+      "lock": [
+        "R08",
+        "R09",
+        "R10"
+      ],
+      "unlock": [
+        "LAYER>=4",
+        "Q11_TEXT"
+      ],
+      "fallback": "E3",
+      "playthrough": 1,
+      "note": "达成 L4 自动追加 Q11 前史段（玩家无需选择）；⛔ E4 变体 B 不占终点（D-20）"
+    },
+    {
+      "from": "E4",
+      "to": "N5PT_MARK",
+      "type": "auto",
+      "lock": [
+        "PLAY2"
+      ],
+      "unlock": [],
+      "fallback": null,
+      "playthrough": 2,
+      "note": "二周目开启：C.3b 批注不随回档消失（回流①）"
+    },
+    {
+      "from": "N5PT_MARK",
+      "to": "L5",
+      "type": "choice",
+      "lock": [
+        "R11",
+        "R12",
+        "R13",
+        "STEP15"
+      ],
+      "unlock": [
+        "LAYER>=5"
+      ],
+      "fallback": "E4",
+      "playthrough": 2,
+      "note": "亲手组合步 15（无发表者）"
+    },
+    {
+      "from": "L5",
+      "to": "E5",
+      "type": "auto",
+      "lock": [
+        "L5_DONE"
+      ],
+      "unlock": [],
+      "fallback": null,
+      "playthrough": 2,
+      "note": "接受 → E5"
+    },
+    {
+      "from": "E5",
+      "to": "E7",
+      "type": "gate",
+      "lock": [
+        "R18",
+        "R20",
+        "H31"
+      ],
+      "unlock": [],
+      "fallback": null,
+      "playthrough": 2,
+      "note": "接受 L5＋线索组合；⛔ 不接受路线看不到 E7"
+    },
+    {
+      "from": "E5",
+      "to": "N6PT_META",
+      "type": "gate",
+      "lock": [
+        "PLAY3"
+      ],
+      "unlock": [],
+      "fallback": null,
+      "playthrough": 3,
+      "note": "不接受（仅三周目解锁）"
+    },
+    {
+      "from": "N6PT_META",
+      "to": "E6",
+      "type": "choice",
+      "lock": [],
+      "unlock": [
+        "WORLD_BREAK"
+      ],
+      "fallback": "E5",
+      "playthrough": 3,
+      "note": "考态度·不靠 Flag；选认同收束→E5"
+    },
+    {
+      "from": "E6",
+      "to": "MANOR",
+      "type": "auto",
+      "lock": [],
+      "unlock": [],
+      "fallback": null,
+      "playthrough": 3,
+      "note": "E6 → 密室庄 → 无解答的结局（独立槽位，约束 #7）"
+    }
+  ],
+  "convergence_points": [
+    {
+      "id": "N0_02_letters",
+      "desc": "委托信→恐吓信并轨（现象层）",
+      "verified_in_legacy_json": true
+    },
+    {
+      "id": "N5_GATE",
+      "desc": "11 祖先汇入·决定结局的关键链",
+      "verified_in_legacy_json": true
+    },
+    {
+      "id": "N5_03_TO_E2",
+      "desc": "「写下」vs「不写死」殊途同归",
+      "verified_in_legacy_json": true
+    },
+    {
+      "id": "E4",
+      "desc": "4 终局变体＋Q11 收敛为绢代定罪母文本"
+    },
+    {
+      "id": "E3",
+      "desc": "90% 玩家停靠（既是终点又是台阶）"
+    },
+    {
+      "id": "E6_TO_MANOR",
+      "desc": "L6 链 12 步的结"
+    }
+  ],
+  "rulings": {
+    "D-20": "P3（日纱＝椎月）＝陷阱，E4 变体 B 不作终点，C.3b 批注槽",
+    "D-23": "椎月机会项全 ❌",
+    "D-29": "R05 获取提前到第七章（麦卡托演说，与 R26 同场）——解 N2 死锁 #1",
+    "D-30": "R08 两态：L3 加分态＝九章合成；L4 推翻态＝第十章生死之门（L8336）——时序成立 #2",
+    "D-31": "L2 步 4 补挂 H26·步 7 改 H25（相邻步互换修正）——#3",
+    "D-32": "L2 步 18 章列基准＝证据获得章（七／L6792）——#4"
+  },
+  "lock_and_key_fallbacks": [
+    {
+      "fallback": "H.3.5 求助系统（三档）",
+      "prevents": "卡 40 分钟弃游"
+    },
+    {
+      "fallback": "「不存在提交失败，只存在停在这一层」",
+      "prevents": "锁不齐→选项不出现→自然停层，无进度损失"
+    },
+    {
+      "fallback": "终局必有「就这样结束」",
+      "prevents": "永远有退出路"
+    },
+    {
+      "fallback": "R26 第七章强制剧情",
+      "prevents": "缺 R26→N2 掉层（E2→E1）"
+    },
+    {
+      "fallback": "解锁即自动追加（Q11／C.3b 批注）",
+      "prevents": "揭示类不依赖玩家主动操作"
+    }
+  ],
+  "shortcut_guards": [
+    {
+      "risk": "H30 垂额发直接呼之欲出",
+      "guard": "L3 推出是陷阱（D-20）；双读法素材"
+    },
+    {
+      "risk": "P2 门扉贯穿孔",
+      "guard": "⛔ 任何层不得成立——诱饵"
+    },
+    {
+      "risk": "Q11 砒霜直指绢代",
+      "guard": "P0 必带（达 L4 自动给）——必经之路非捷径"
+    },
+    {
+      "risk": "雾绘不识日语",
+      "guard": "L3 加分/L4 推翻双读法"
+    },
+    {
+      "risk": "反结局（集齐 P）",
+      "guard": "特殊承接·不占槽位"
+    }
+  ],
+  "legacy_reference": "winged_darkness_quest_graph.json（L5 假说线实现预览，17 节点/6 quest/E1–E2）为本文件 §convergence_points 的已实现子集",
+  "generated": "2026-09-13 · 依据：真相圣经 H.0.3（L2 链 D-31/D-32 修正后）· N 节点表（L2781）· C.7 Flag 表"
+}

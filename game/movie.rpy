@@ -1,0 +1,10 @@
+# 苍鸦城 3D 资产 - 动态视频声明
+default movie_cafe_dai = "movie/movie_cafe_dai.webm"
+default movie_e6_collapse = "movie/movie_e6_collapse.webm"
+default movie_library_fire = "movie/movie_library_fire.webm"
+default movie_chapel_candle = "movie/movie_chapel_candle.webm"
+default movie_ev_ring_rotate = "movie/movie_ev_ring_rotate.webm"
+default movie_ev_note_rotate = "movie/movie_ev_note_rotate.webm"
+default movie_ev_pips_rotate = "movie/movie_ev_pips_rotate.webm"
+default movie_ev_letters_rotate = "movie/movie_ev_letters_rotate.webm"
+default movie_ev_cleaver_rotate = "movie/movie_ev_cleaver_rotate.webm"

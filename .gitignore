@@ -1,0 +1,17 @@
+# Ren'Py 编译产物
+*.rpyc
+*.rpymc
+*.rpyb
+
+# 运行态
+game/saves/
+game/cache/
+log.txt
+traceback.txt
+errors.txt
+lint*.txt
+
+# 备份与临时
+*.bak
+*.bak_*
+*.tmp

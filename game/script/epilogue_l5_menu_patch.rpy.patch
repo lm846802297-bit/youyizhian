@@ -1,0 +1,14 @@
+    # E5 变体暂不在菜单前应用：P13 是归因互斥分支，必须先让玩家选择。
+    $ _p13_selected = False
+    menu:
+        "（我信。落幕之后，这一切就是真的。）":
+            $ trust_choice("trust", "R13")
+        "（我疑。拉上帷幕的人，写下的或许是另一场戏。）":
+            $ trust_choice("doubt", "R13", "——那四个字落下的时候，执笔者自己，可曾在场？", 5)
+        "（不。香月不是接手者——他就是主谋。）" if getattr(store, "week_count", 1) >= 2:
+            $ trust_choice("doubt", "R13", "——如果他不是接过一份剧本，而是让所有人相信剧本本来就在那里呢？", 5)
+            call p13_mastermind_ending
+            $ _p13_selected = True
+    # 正常 L5 接受/怀疑路径在玩家选择后才应用 E5 画像变体；P13 不再写入互斥变体。
+    if not _p13_selected:
+        $ ending_apply_variant(5)

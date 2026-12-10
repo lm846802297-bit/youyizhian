@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "purpose": "D1 映射：canonical 线索 ID = H/R/U（定义于 data/clues.rpy）；本表把分支图 JSON 的 f_xxx 映射到 canonical ID。",
+    "status": "released-1.0（2026-09-15 核定：map 33 条目标 ID 全部存在于 CLUES 62 表；分支图 39 键 100% 覆盖 map+pending；pending 6 条全部裁定『保持未映射』见下）",
+    "direction": "单向：f_xxx -> canonical。运行时用 has_alias('f_xxx') 兼容 JSON 条件。",
+    "source": "脚本/分支图/翼的螺旋_分支图/winged_darkness_quest_graph.json + 真相圣经 附 C",
+    "audit": "tools/_audit_flag_map.py（2026-09-15）| 报告 docs/flag_map核定报告_20260915.md"
+  },
+  "map": {
+    "f_boots_missing": "H17",
+    "f_head_on_rack": "H03",
+    "f_cut_feet": "H01",
+    "f_orange_pips": "H04",
+    "f_door_holes": "H18",
+    "f_key_left_hand": "H20",
+    "f_spasm": "H20",
+    "f_white_face": "H08",
+    "f_nude_bath": "H09",
+    "f_coffin_head": "H10",
+    "f_twins_boat": "H11",
+    "f_record_america": "H12",
+    "f_top_hat": "H13",
+    "f_crucifix": "H14",
+    "f_queen_paperback": "U03",
+    "f_jay_title": "R08",
+    "f_mute_japanese": "R08",
+    "f_maid_bangs": "H30",
+    "f_maid_wails": "U01",
+    "f_portrait_slant": "U07",
+    "f_portrait_smile": "R10",
+    "f_maid_agile": "U08",
+    "f_letters_timing": "H26",
+    "f_envelope_powder": "H27",
+    "f_lily_crest": "H28",
+    "f_unopened_letter": "H29",
+    "f_kazuki_knows": "R12",
+    "f_kazuki_no_look_back": "R11",
+    "f_kazuki_alibi": "R14",
+    "f_curtain": "R13",
+    "f_makatoru_benefit": "R16",
+    "f_makatoru_twin": "R16",
+    "f_u11_timeline": "U11"
+  },
+  "pending": {
+    "f_left_handed_ito": "「伊都是左撇子」——✅ 2026-09-15 裁定：保持未映射。真相圣经 L1597：是各层解答的『既定前提』（L5323/L8018），⛔ 非现象层可观察项、不得当作原作明示；解释基础＝『有马左手握钥匙』(H20)，本身不入 CLUES 表。",
+    "f_kazuki_novel": "「香月是推理小说家」——✅ 2026-09-15 裁定：保持未映射。真相圣经 L1798：角色背景（明示）非线索；元层钥匙簇（L1764 小说家身份＋言就是神＋闭幕）HAPPEN 归属 R13 簇，不单列。",
+    "f_word_is_god": "「言就是神」——✅ 2026-09-15 裁定：保持未映射。真相圣经 L1764：与 R13『——闭幕。』同簇（全书末四字由香月写下），属 L5/L6 元层钥匙，不另造 canonical。",
+    "f_nakano": "「中野欣子」——✅ 2026-09-15 裁定：保持未映射。真相圣经 L1780：乳母（亦为椎月乳母、妇产医院护士），身世簇构件（与 R10 同簇），背景设定非独立线索。",
+    "f_omamori": "「护身符＋手印＋证书」——✅ 2026-09-15 裁定：保持未映射。真相圣经 L1780：身世证明物（R10 簇），非现象层观察项。",
+    "f_author_temp_god": "「元层（第六层）」——✅ 2026-09-15 裁定：保持未映射（终局）。真相圣经：元层＝作者位，无 H/R/U 对应（L4『在你之上』双关为 L5-Y1，字面不支持 L6 递归）；运行时 has_alias 恒 False 即正确答案。"
+  }
+}
